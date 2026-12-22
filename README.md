@@ -30,7 +30,7 @@
 | **🌸 Mikan / Bangumi 新番追番矩阵** | 按年份与四季（春 / 夏 / 秋 / 冬）全景浏览番剧放送表（Mikan 双镜像竞速 + 单遍流式 `quick-xml` RSS 解析 + **Bangumi 国内直连自动容灾** + **AnimeGarden / ACG.RIP** 字幕组种子回退）；支持本地「★ 追番」持久化、字幕组偏好记忆与全集连续 P2P 播放队列。 | 默认关闭（设置页按需启用） |
 | **🧩 Stremio 社区扩展生态** | 完整兼容社区与局域网自建 Stremio `manifest.json` 插件（Catalog / Meta / Stream / Subtitles），支持多季选集无缝切换、自定义请求头流本地鉴权代理转发、InfoHash 自动挂载公共 Tracker 以及多插件外挂字幕自动聚合。 | 默认关闭（设置页按需启用） |
 | **🌐 AI 双语字幕 · 离线解密 · 跨端协同** | 支持内封/外挂字幕提取与大模型批量 **AI 双语字幕翻译**（按服务商 + 模型独立隔离缓存，不串台、不重复计费）；离线 HLS AES-128 解密合并缓存（防 LRU 误删保护）；**WebDAV 加密同步**（完整迁移配置、扩展与偏好）；局域网手机扫码一键推仓与遥控操作。 | 默认开启 |
-| **⌘K 极速命令面板 & 悬浮迷你小窗** | Raycast / Linear 级 `⌘K` / `Ctrl+K` 全局命令面板，盲打直达频道、设置、源切换与功能入口；独立黑金 HUD 悬浮迷你小窗支持跨 Wayland / X11 / Windows / macOS 诚实置顶策略与完整无障碍语义。 | 默认开启 |
+| **⌘K 极速命令面板 & 悬浮迷你小窗** | Raycast / Linear 级 `⌘K` / `Ctrl+K` 全局命令面板，盲打直达全网/磁力搜索、继续观看续播、黑金流光/极速省电一键切换、检查追更、**一键检查版本更新**、**平滑回顶**、Torznab 索引管理与手机扫码遥控；独立黑金 HUD 悬浮迷你小窗支持跨 Wayland / X11 / Windows / macOS 诚实置顶策略与完整无障碍语义。 | 默认开启 |
 
 ---
 
@@ -42,7 +42,7 @@
   - 磁力详情主视觉卡（`.magnet-hero`）与结果条目（`.magnet-list-item`）具备微妙上浮阻尼（`translateY(-1px)`）、金色发丝描边与渐变进度条；置顶直播频道（`.channel.pinned`）与 EPG 进度条统一采用黑金渐变高光。
   - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示。
 - **精密排版、全端适配与无障碍满分细节**：
-  - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章、下载速度与进度计数（`.download-meta` / `.status-pill` 同步收敛柔和琥珀/绯红语义色）；空仓首页内置全场景核武器特性导览卡片；详情简介采用 `68ch` 黄金阅读行宽。
+  - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章、下载速度与进度计数（并配备定制香槟金 `::selection` 文本选区高亮）（`.download-meta` / `.status-pill` 同步收敛柔和琥珀/绯红语义色）；空仓首页内置全场景核武器特性导览卡片；详情简介采用 `68ch` 黄金阅读行宽。
   - 覆盖 `<=768px` / `<=520px` 移动端断点与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
   - 全站清零 `transition: all`，全部按钮（`.btn`）升级为 GPU 合成友好精确属性过渡、按压微缩阻尼（`scale(0.98)`）与香槟金立体高光主按钮；所有过渡与微光动画严格响应 `html[data-perf="low"]` 低配性能模式与 `@media (prefers-reduced-motion: reduce)`，低配老电视与高刷旗舰桌面同样丝滑。
 
