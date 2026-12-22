@@ -42,7 +42,7 @@
   - 磁力详情主视觉卡（`.magnet-hero`）与结果条目（`.magnet-list-item`）具备微妙上浮阻尼（`translateY(-1px)`）、金色发丝描边与渐变进度条；置顶直播频道（`.channel.pinned`）与 EPG 进度条统一采用黑金渐变高光。
   - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示。
 - **精密排版、全端适配与无障碍满分细节**：
-  - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章与下载计数；详情简介采用 `68ch` 黄金阅读行宽。
+  - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章、下载速度与进度计数（`.download-meta` / `.status-pill` 同步收敛柔和琥珀/绯红语义色）；空仓首页内置全场景核武器特性导览卡片；详情简介采用 `68ch` 黄金阅读行宽。
   - 覆盖 `<=768px` / `<=520px` 移动端断点与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
   - 全站清零 `transition: all`，全部按钮（`.btn`）升级为 GPU 合成友好精确属性过渡、按压微缩阻尼（`scale(0.98)`）与香槟金立体高光主按钮；所有过渡与微光动画严格响应 `html[data-perf="low"]` 低配性能模式与 `@media (prefers-reduced-motion: reduce)`，低配老电视与高刷旗舰桌面同样丝滑。
 
