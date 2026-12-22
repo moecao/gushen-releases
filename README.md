@@ -40,7 +40,7 @@
 - **玻璃拟态悬浮层与镜面发丝质感**（`css/live-epg.css` · `css/magnet.css` · `css/pages.css` · `css/player.css`）：
   - EPG 节目提醒横幅（`.epg-reminder-banner`）与自动更新悬浮卡（`.update-float-card`）全面升级为深墨毛玻璃（`backdrop-filter: blur(18px) saturate(135%)`）+ 顶部香槟金镜面内高光边。
   - 磁力详情主视觉卡（`.magnet-hero`）与结果条目（`.magnet-list-item`）具备微妙上浮阻尼（`translateY(-1px)`）、金色发丝描边与渐变进度条；置顶直播频道（`.channel.pinned`）与 EPG 进度条统一采用黑金渐变高光。
-  - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条搭配毛玻璃悬停时间戳提示。
+  - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示。
 - **精密排版、全端适配与无障碍满分细节**：
   - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章与下载计数；详情简介采用 `68ch` 黄金阅读行宽。
   - 覆盖 `<=768px` / `<=520px` 移动端断点与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
@@ -51,7 +51,7 @@
 ## 硬核架构与性能优化底座
 
 - **共享 Rust 核心 + 双极薄 Tauri v2 原生壳**：`crates/core` 统一驱动 `SiyecaoTV-Cross`（macOS / Linux / Android / Windows 主工程）与 `build-win/SiyecaoTV-Rust`（Windows 本地快速构建壳）；双壳统一接入 `RunEvent::ExitRequested` → `core::mark_shutting_down()` 退出生命周期，关闭后零代理残留、零僵尸线程。
-- **窄 FFI 安全边界与零 Panic 工程**：业务逻辑保持安全 Rust，仅在 `fascon_bridge.rs`、`power.rs`、`cred.rs` 等极窄边界隔离 `unsafe` 并附完整 `// SAFETY:` 不变量注释；`torznab/` 与 `mikan/` 统一使用单遍流式 `quick-xml`（共享 `xml_stream.rs` 实体解码与 `DEFAULT_MAX_DEPTH` 防爆栈）；`update.rs` 正则全面收敛为 `std::sync::LazyLock<Regex>`、`parse.rs` 内置 `custom_is_video` 动态正则有界缓存（64 条上限，正负结果双缓存防无效规则抖动），纯函数版本比较、Windows 保留名/文件名安全校验与产物匹配独立抽离至 `crates/core/src/update_match.rs`。
+- **窄 FFI 安全边界与零 Panic 工程**：业务逻辑保持安全 Rust，仅在 `fascon_bridge.rs`、`power.rs`、`cred.rs` 等极窄边界隔离 `unsafe` 并附完整 `// SAFETY:` 不变量注释；`torznab/` 与 `mikan/` 统一使用单遍流式 `quick-xml`（共享 `xml_stream.rs` 实体解码与 `DEFAULT_MAX_DEPTH` 防爆栈）；`update.rs` 正则全面收敛为 `std::sync::LazyLock<Regex>`、`parse.rs` / `drpy` / `css_rule` 共享 `compile_custom_is_video` 动态正则有界正负缓存（64 条上限，跨三大解析引擎零重复编译、防无效规则抖动），纯函数版本比较、Windows 保留名/文件名安全校验与产物匹配独立抽离至 `crates/core/src/update_match.rs`。
 - **Linux 独显感知与 macOS 原生打磨**：Linux 启动自动扫描 `/sys/class/drm` 优选独显（自动配置 `DRI_PRIME` 与 `LIBVA_DRIVER_NAME`），打通 AMD / Intel VA-API + WebKitGTK DMA-BUF 硬件合成（按 `I` 键查看实时显卡与掉帧统计）；macOS 严格隔离 `.app` Bundle 与 `~/Library/Application Support` 数据目录，支持 Ad-hoc 密封签名、红叉/`⌘W` 驻留 Dock 自动暂停与原生画中画。
 - **双保险加密凭据保险箱**：敏感令牌与密码优先托管至系统原生凭据库（Windows Credential Manager / macOS Keychain / Linux `secret-tool`），无系统钥匙串环境自动启用 `AES-256-CBC + HMAC-SHA256` 本地加密保险箱兜底。
 
