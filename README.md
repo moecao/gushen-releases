@@ -1,6 +1,6 @@
 # 古神TV（Gushen / SiyecaoTV）
 
-> 当前最新版本：**[v8.8.15](https://github.com/moecao/gushen-releases/releases/tag/v8.8.15)** ｜ 官方全平台安装包下载：**[moecao/gushen-releases](https://github.com/moecao/gushen-releases/releases/latest)**
+> 当前最新版本：**[v8.8.16](https://github.com/moecao/gushen-releases/releases/tag/v8.8.16)** ｜ 官方全平台安装包下载：**[moecao/gushen-releases](https://github.com/moecao/gushen-releases/releases/latest)**
 >
 > **不是又一个套壳播放器，而是一台把性能、协议兼容度与黑金影院审美压榨到极致的跨平台影音引擎。**
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 全场景功能核武器清单（v8.8.15）
+## 全场景功能核武器清单（v8.8.16）
 
 | 功能域 | 旗舰级能力细节 | 默认状态 |
 | :--- | :--- | :--- |
@@ -40,7 +40,7 @@
 - **玻璃拟态悬浮层与镜面发丝质感**（`css/live-epg.css` · `css/magnet.css` · `css/pages.css` · `css/player.css`）：
   - EPG 节目提醒横幅（`.epg-reminder-banner`）与自动更新悬浮卡（`.update-float-card`）全面升级为深墨毛玻璃（`backdrop-filter: blur(18px) saturate(135%)`）+ 顶部香槟金镜面内高光边。
   - 磁力详情主视觉卡（`.magnet-hero`）与结果条目（`.magnet-list-item`）具备微妙上浮阻尼（`translateY(-1px)`）、金色发丝描边与渐变进度条；置顶直播频道（`.channel.pinned`）与 EPG 进度条统一采用黑金渐变高光。
-  - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示。
+  - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示；播放器快捷键速查弹窗升级立体实体键帽质感（`linear-gradient(180deg, #1b1d24, #101116)` + 金色发丝边框 + 底部实体投影）。
 - **精密排版、全端适配与无障碍满分细节**：
   - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章、下载速度与进度计数（并配备定制香槟金 `::selection` 文本选区高亮）（`.download-meta` / `.status-pill` 同步收敛柔和琥珀/绯红语义色）；空仓首页内置全场景核武器特性导览卡片；详情简介采用 `68ch` 黄金阅读行宽。
   - 覆盖 `<=768px` / `<=520px` 移动端断点（EPG/更新悬浮卡全宽贴边适配 `env(safe-area-inset-bottom)` 全面屏安全区，磁力主视觉卡与操作区窄屏自适应重排）、跨平台锐利字体抗锯齿与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
@@ -63,7 +63,7 @@
 | :--- | :--- |
 | **`scripts/check-ipc-contract.mjs`** | 端到端校验 **121 条 IPC 调用通道** 1:1 匹配、**9 条事件** 后端发送点，以及 `FEATURE_FLAG_DEFAULTS` / `isFeatureEnabled()` 与后端 `crates/core/src/state/mod.rs` 的 **4 个 `showBeta*` 开关默认值** 一致性，杜绝绕过统一封装的裸属性判断。 |
 | **`scripts/check-ui-parity.mjs`** | 校验并一键同步 `SiyecaoTV-Cross/ui/` 与 `build-win/SiyecaoTV-Rust/ui/` 全部 **55 个前端文件** 的 SHA-256 完全一致，杜绝双壳界面漂移。 |
-| **`scripts/sync-version.mjs --check`** | 校验跨平台包配置与 Rust / Tauri 版本号严格同步（当前 `v8.8.15`）。 |
+| **`scripts/sync-version.mjs --check`** | 校验跨平台包配置与 Rust / Tauri 版本号严格同步（当前 `v8.8.16`）。 |
 
 ---
 
