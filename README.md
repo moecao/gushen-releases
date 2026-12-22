@@ -36,14 +36,14 @@
 
 ## 世界级黑金影院视觉体系（Obsidian & Champagne Gold）
 
-- **全链路纯化黑曜石与香槟金令牌**（`SiyecaoTV-Cross/ui/css/theme-gushen.css`）：彻底清零遗留深绿、祖母绿及紫调光晕（环境光、滚动条、顶部切换器、角标、命令面板触发器、加载圆环、设置侧栏、卡片扫光与按钮投影全部收敛为统一 `#0b0c10` 深墨 + `#d4a853` / `#f7dc88` 香槟鎏金体系），仅保留语义化成功/在线状态色，视觉克制、通透、高级。
+- **全链路纯化黑曜石与香槟金令牌**（`theme-gushen.css` · `index.html` · `pages.css`）：从顶部 `gushen-sigil` 金属拉丝三段金品牌徽标 SVG 到环境光、滚动条、顶部切换器、角标、命令面板触发器、加载圆环、设置卡片渐变与 `3px` 香槟金标题引导条、卡片扫光与按钮投影，彻底清零全部遗留深绿/祖母绿/紫调/玫红杂色，统一收敛为 `#0b0c10` 深墨 + `#d4a853` / `#f7dc88` 香槟鎏金体系。
 - **玻璃拟态悬浮层与镜面发丝质感**（`css/live-epg.css` · `css/magnet.css` · `css/pages.css` · `css/player.css`）：
   - EPG 节目提醒横幅（`.epg-reminder-banner`）与自动更新悬浮卡（`.update-float-card`）全面升级为深墨毛玻璃（`backdrop-filter: blur(18px) saturate(135%)`）+ 顶部香槟金镜面内高光边。
   - 磁力详情主视觉卡（`.magnet-hero`）与结果条目（`.magnet-list-item`）具备微妙上浮阻尼（`translateY(-1px)`）、金色发丝描边与渐变进度条；置顶直播频道（`.channel.pinned`）与 EPG 进度条统一采用黑金渐变高光。
   - 设置页配备 `40×22` 胶囊拟物开关与自定义 `4px` / `14px` 黑金渐变滑块；播放器进度条扩展至 `24px` 透明点击热区，黑金渐变已播条、香槟金 A-B 循环选区标记搭配深墨金边毛玻璃悬停时间戳提示。
 - **精密排版、全端适配与无障碍满分细节**：
   - 全局启用 `font-variant-numeric: tabular-nums` 精密对齐时间戳、播放进度、状态徽章、下载速度与进度计数（并配备定制香槟金 `::selection` 文本选区高亮）（`.download-meta` / `.status-pill` 同步收敛柔和琥珀/绯红语义色）；空仓首页内置全场景核武器特性导览卡片；详情简介采用 `68ch` 黄金阅读行宽。
-  - 覆盖 `<=768px` / `<=520px` 移动端断点与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
+  - 覆盖 `<=768px` / `<=520px` 移动端断点（EPG/更新悬浮卡全宽贴边适配 `env(safe-area-inset-bottom)` 全面屏安全区，磁力主视觉卡与操作区窄屏自适应重排）、跨平台锐利字体抗锯齿与 `scroll-margin-block: 84px 48px` TV 遥控器防裁切滚动边距；补齐 `.ch-act-btn`、`.hot-chip`、`.actor-chip`、`.magnet-list-item` 的 `:focus-visible` 金色焦点环及全页面 `aria-*` 语义。
   - 全站清零 `transition: all`，全部按钮（`.btn`）升级为 GPU 合成友好精确属性过渡、按压微缩阻尼（`scale(0.98)`）与香槟金立体高光主按钮；所有过渡与微光动画严格响应 `html[data-perf="low"]` 低配性能模式与 `@media (prefers-reduced-motion: reduce)`，低配老电视与高刷旗舰桌面同样丝滑。
 
 ---
